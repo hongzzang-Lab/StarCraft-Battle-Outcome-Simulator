@@ -1,6 +1,6 @@
 # Console Demo
 
-아래는 메인 시뮬레이션을 실행해 얻은 콘솔 출력의 일부입니다. 줄임표는 생략한 구간이며, 피해량은 실행마다 달라집니다.
+This excerpt comes from a run of the main simulator. Ellipses indicate omitted lines. Damage rolls vary between runs.
 
 ```text
 [알림] 새로운 게임을 시작합니다.
@@ -22,4 +22,4 @@ player : gg
 [player] 님이 게임에서 퇴장하셨습니다.
 ```
 
-[실행 방법](../README.md#installation)
+[Run the demo](../README.md#installation)
