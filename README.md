@@ -1,31 +1,54 @@
 # StarCraft Battle Outcome Simulator
 
-#### Python 클래스로 유닛의 이동, 공격, 특수 능력을 모델링한 콘솔 전투 시뮬레이터
+![Language: Python](https://img.shields.io/badge/Language-Python-238636.svg) ![Model: OOP](https://img.shields.io/badge/Model-OOP-0969da.svg) ![Output: Console](https://img.shields.io/badge/Output-Console-8250df.svg)
 
-`Python` · `OOP` · `Console simulation`
+#### Python 객체지향으로 지상·공중 유닛의 이동과 전투를 구현한 콘솔 시뮬레이터입니다.
 
-[동작 흐름](#pipeline) · [실행 참고](#running) · [저장소 구성](#repository-layout)
+> *같은 이동 명령에도 마린은 걷고 레이스는 날아갑니다.* 이동, 특수 능력, 피해 처리에서 유닛별 동작이 어떻게 달라지는지 콘솔 로그로 확인할 수 있습니다.
 
-## Overview
+## Demo Links
 
-기본 유닛 클래스에서 공격 유닛을 파생하고, 지상 유닛과 공중 유닛의 이동을 별도로 구현했습니다. 유닛의 행동과 피해 처리 결과는 콘솔 로그로 확인할 수 있습니다.
+<p align="center">
+  <a href="results/console-demo.md"><b>콘솔 실행 결과</b></a> &nbsp;·&nbsp;
+  <a href="#pipeline"><b>객체 설계</b></a> &nbsp;·&nbsp;
+  <a href="#installation"><b>실행 방법</b></a>
+</p>
+
+## Abstract
+
+마린·탱크·레이스를 공통 공격 유닛에서 파생시키고, 공중 유닛에는 비행 동작을 조합했습니다. 한 번의 시뮬레이션에서 유닛 생성, 이동, 능력 사용, 공격과 피해 처리까지 순서대로 실행합니다.
 
 ## Pipeline
 
-| 단계 | 처리 |
+| 구성 | 역할 |
 | --- | --- |
-| 유닛 생성 | Marine, Tank, Wraith 객체 생성 |
-| 이동 및 스킬 | 지상·공중 이동과 스팀팩, 시즈 모드, 클로킹 처리 |
-| 전투 | 공격과 무작위 피해량을 처리하고 결과를 콘솔에 출력 |
+| [`Unit` → `AttackUnit`](src/attack_unit.py) | 체력·이동·공격·피해 처리의 공통 로직 |
+| [`Flyable`](src/flyable_unit.py) | 공중 유닛의 이동 동작 |
+| [Marine · Tank · Wraith](src/starcraft_simulation_main.py) | 스팀팩, 시즈 모드, 클로킹 처리 |
 
-## Running
+**Simulation:** 유닛 생성 → 1시 방향 이동 → 능력 사용 → 공격 → 무작위 피해 처리 → 종료 로그
 
-[메인 스크립트](src/starcraft_simulation_main.py)는 `Attack` 모듈을 가져오도록 되어 있습니다. 현재 저장소에서는 해당 클래스가 [`src/attack_unit.py`](src/attack_unit.py)에 있어, 메인 실행 전에 모듈 경로 조정이 필요합니다.
+## Demo Results
 
-## Repository Layout
+[콘솔 실행 결과](results/console-demo.md)에서 지상·공중 이동, 능력 사용과 피해 처리 로그를 확인할 수 있습니다.
 
-| 경로 | 내용 |
-| --- | --- |
-| [`src/`](src/) | 전투 시뮬레이션 및 유닛 클래스 |
-| [`examples/`](examples/) | 클래스, 상속, 오버라이딩 예제 |
-| [`practice/`](practice/) | Python 객체지향 연습 |
+## Installation
+
+Python 3 표준 라이브러리로 실행합니다. 메인 스크립트의 기존 모듈 이름을 아래 실행 코드에서 실제 파일명에 연결합니다. 저장소 루트에서 실행하세요.
+
+```shell
+cd src
+python - <<'PY'
+import runpy
+import sys
+
+import attack_unit
+import flyable_unit
+
+sys.modules['Attack'] = attack_unit
+sys.modules['flyableunit'] = flyable_unit
+runpy.run_path('starcraft_simulation_main.py', run_name='__main__')
+PY
+```
+
+[클래스와 상속 예제](examples/) · [Python 연습 코드](practice/)
