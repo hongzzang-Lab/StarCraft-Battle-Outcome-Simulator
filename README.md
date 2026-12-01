@@ -1,67 +1,31 @@
-<div align="center">
-
-## 🎮 StarCraft-Battle-Outcome-Simulator
-
 # StarCraft Battle Outcome Simulator
 
-Python OOP 기반 유닛 전투 및 결과 시뮬레이터
+#### Python 클래스로 유닛의 이동, 공격, 특수 능력을 모델링한 콘솔 전투 시뮬레이터
 
-</div>
+`Python` · `OOP` · `Console simulation`
 
----
+[동작 흐름](#pipeline) · [실행 참고](#running) · [저장소 구성](#repository-layout)
 
-## 🧭 Project Overview
+## Overview
 
-**Model:** 유닛 클래스 · 상속 · 메서드 오버라이딩  
-**Simulation:** 생성 → 이동 → 공격·스킬 → 피해 처리 · **Output:** 콘솔 로그
+기본 유닛 클래스에서 공격 유닛을 파생하고, 지상 유닛과 공중 유닛의 이동을 별도로 구현했습니다. 유닛의 행동과 피해 처리 결과는 콘솔 로그로 확인할 수 있습니다.
 
----
+## Pipeline
 
-## ✨ Features
+| 단계 | 처리 |
+| --- | --- |
+| 유닛 생성 | Marine, Tank, Wraith 객체 생성 |
+| 이동 및 스킬 | 지상·공중 이동과 스팀팩, 시즈 모드, 클로킹 처리 |
+| 전투 | 공격과 무작위 피해량을 처리하고 결과를 콘솔에 출력 |
 
-- Unit 클래스 기반 일반 유닛 모델링
-- AttackUnit 상속 구조 구현
-- 지상 유닛과 공중 유닛 이동 방식 분리
-- Marine 스팀팩 기능 구현
-- Tank 시즈모드 기능 구현
-- Wraith 클로킹 기능 구현
-- 랜덤 피해량 기반 전투 결과 처리
-- `examples/`, `practice/`: 클래스·상속·메서드 오버라이딩 예제
+## Running
 
----
+[메인 스크립트](src/starcraft_simulation_main.py)는 `Attack` 모듈을 가져오도록 되어 있습니다. 현재 저장소에서는 해당 클래스가 [`src/attack_unit.py`](src/attack_unit.py)에 있어, 메인 실행 전에 모듈 경로 조정이 필요합니다.
 
-## 🛠️ Tech Stack
+## Repository Layout
 
-- Python
-- Object-Oriented Programming
-- Class / Instance
-- Inheritance
-- Method Overriding
-- Random Module
-
----
-
-## 📁 Directory Structure
-
-```text
-StarCraft-Battle-Outcome-Simulator/
-│
-├─ src/
-│   ├─ starcraft_simulation_main.py
-│   ├─ attack_unit.py
-│   └─ flyable_unit.py
-│
-├─ examples/
-│   ├─ unit_class_basic.py
-│   ├─ unit_method_practice.py
-│   ├─ method_overriding_practice.py
-│   ├─ inheritance_practice.py
-│   ├─ super_practice_1.py
-│   └─ super_practice_2.py
-│
-├─ practice/
-│   ├─ pass_statement_practice.py
-│   └─ python_oop_practice.py
-│
-└─ README.md
-```
+| 경로 | 내용 |
+| --- | --- |
+| [`src/`](src/) | 전투 시뮬레이션 및 유닛 클래스 |
+| [`examples/`](examples/) | 클래스, 상속, 오버라이딩 예제 |
+| [`practice/`](practice/) | Python 객체지향 연습 |
